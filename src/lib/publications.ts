@@ -8,6 +8,10 @@ export type Publication = {
   cover: string;
   width: number;
   height: number;
+  /** Vidéo hébergée sur le site (public/videos/) : lue sans passer par Facebook. */
+  file?: string;
+  /** Ne pas renvoyer vers Facebook (version en ligne là-bas à corriger). */
+  hideSource?: boolean;
   /** Vidéo filmée en largeur (sinon : format vertical). */
   landscape?: boolean;
 };
@@ -18,6 +22,7 @@ export const FEATURED_PUBLICATION: Publication = {
   caption:
     "Le mot de la Présidente, Mme Jeanine EBA épouse NGO'O, à la cérémonie de la rentrée scolaire. Notre vidéo la plus regardée.",
   cover: "/publications/presidente.jpg",
+  file: "/videos/presidente.mp4",
   width: 540,
   height: 770,
 };
@@ -36,8 +41,11 @@ export const PUBLICATIONS: Publication[] = [
     title: "« Le train est en marche »",
     caption: "Le témoignage de Mme Micheline ABÉLI épouse ZE, bénéficiaire.",
     cover: "/publications/temoignage.jpg",
-    width: 765,
-    height: 573,
+    // Bandeau corrigé (« autonomisation ») : la version Facebook garde la faute.
+    file: "/videos/temoignage.mp4",
+    hideSource: true,
+    width: 580,
+    height: 435,
     landscape: true,
   },
   {
