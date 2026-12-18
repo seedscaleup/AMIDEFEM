@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/a-propos", label: "À propos" },
   { href: "/activites", label: "Activités" },
   { href: "/epargne-credit", label: "Épargne & Crédit" },
+  { href: "/solida", label: "SOLIDA" },
   { href: "/galerie", label: "Galerie" },
   { href: "/actualites", label: "Actualités" },
   { href: "/contact", label: "Contact" },
@@ -34,7 +35,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 lg:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -61,7 +62,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-primary-700 lg:hidden"
+          className="inline-flex items-center justify-center rounded-md p-2 text-primary-700 xl:hidden"
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -71,7 +72,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-primary-100 bg-cream-50 px-4 pb-4 lg:hidden">
+        <nav className="border-t border-primary-100 bg-cream-50 px-4 pb-4 xl:hidden">
           <ul className="flex flex-col gap-1 pt-2">
             {NAV_LINKS.map((link) => {
               const active = pathname === link.href;
