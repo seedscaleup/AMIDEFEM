@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
+import Campagne from "@/components/Campagne";
 import ActivityIllustration from "@/components/ActivityIllustration";
 import PublicationsPhares from "@/components/PublicationsPhares";
 import TabletteSolida from "@/components/TabletteSolida";
@@ -360,6 +361,12 @@ export default function Home() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <Container>
+          <Campagne />
         </Container>
       </section>
 

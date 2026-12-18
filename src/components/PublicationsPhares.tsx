@@ -11,7 +11,8 @@ import {
   type Publication,
 } from "@/lib/publications";
 
-// Le lecteur Facebook n'est chargé qu'au clic : l'accueil reste rapide, et rien
+// Les vidéos hébergées sur le site sont lues directement ; les autres passent par
+// Facebook, dont le lecteur n'est chargé qu'au clic : l'accueil reste rapide, et rien
 // n'est demandé à Facebook tant que le visiteur ne lance pas une vidéo.
 export default function PublicationsPhares() {
   const [current, setCurrent] = useState<Publication | null>(null);
@@ -49,15 +50,19 @@ export default function PublicationsPhares() {
         {current && (
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-between gap-3">
-              <a
-                href={reelUrl(current.reelId)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-cream-50 underline-offset-4 hover:underline"
-              >
-                Voir sur Facebook
-                <ExternalLink className="h-4 w-4" />
-              </a>
+              {current.hideSource ? (
+                <span />
+              ) : (
+                <a
+                  href={reelUrl(current.reelId)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-cream-50 underline-offset-4 hover:underline"
+                >
+                  Voir sur Facebook
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -67,22 +72,35 @@ export default function PublicationsPhares() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <iframe
-              src={reelEmbedUrl(current.reelId)}
-              title={current.title}
-              allow="autoplay; encrypted-media; picture-in-picture; web-share"
-              allowFullScreen
-              className={`rounded-2xl border-0 bg-black ${
-                current.landscape
-                  ? "aspect-[7/4] w-[min(92vw,60rem)]"
-                  : "aspect-[9/16] h-[min(84dvh,163vw)]"
-              }`}
-            />
+            {current.file ? (
+              <video
+                src={current.file}
+                aria-label={current.title}
+                controls
+                autoPlay
+                playsInline
+                className={`rounded-2xl bg-black ${frame(current)}`}
+              />
+            ) : (
+              <iframe
+                src={reelEmbedUrl(current.reelId)}
+                title={current.title}
+                allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+                className={`rounded-2xl border-0 bg-black ${frame(current)}`}
+              />
+            )}
           </div>
         )}
       </dialog>
     </>
   );
+}
+
+function frame(publication: Publication) {
+  return publication.landscape
+    ? "aspect-[7/4] w-[min(92vw,60rem)]"
+    : "aspect-[9/16] h-[min(84dvh,163vw)]";
 }
 
 function Card({
