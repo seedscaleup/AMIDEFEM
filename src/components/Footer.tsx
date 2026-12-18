@@ -54,6 +54,11 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/solida" className="text-cream-200/80 hover:text-cream-50">
+                SOLIDA
+              </Link>
+            </li>
+            <li>
               <Link href="/galerie" className="text-cream-200/80 hover:text-cream-50">
                 Galerie
               </Link>

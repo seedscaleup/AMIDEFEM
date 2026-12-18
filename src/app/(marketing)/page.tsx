@@ -14,6 +14,9 @@ import {
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import ActivityIllustration from "@/components/ActivityIllustration";
+import PublicationsPhares from "@/components/PublicationsPhares";
+import TabletteSolida from "@/components/TabletteSolida";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const PILLARS = [
   {
@@ -156,6 +159,33 @@ export default function Home() {
         </Container>
       </section>
 
+      <section className="bg-secondary-50 py-16 sm:py-24">
+        <Container>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              eyebrow="Sur nos réseaux"
+              title="Nos moments forts, en vidéo"
+              description="Les publications qui racontent le mieux l'AMIDEFEM, choisies sur notre page Facebook."
+            />
+            <div className="flex flex-wrap gap-3">
+              {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-cream-50 px-5 py-2.5 text-sm font-semibold text-secondary-900 ring-1 ring-secondary-200 transition-colors hover:bg-secondary-100"
+                >
+                  <Icon className="h-4 w-4" />
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+          <PublicationsPhares />
+        </Container>
+      </section>
+
       <section className="py-16 sm:py-20">
         <Container>
           <SectionHeading
@@ -225,6 +255,30 @@ export default function Home() {
                 </p>
               </div>
             ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-cream-50 py-16 sm:py-24">
+        <Container className="grid items-center gap-10 lg:grid-cols-[6fr_5fr]">
+          <TabletteSolida />
+          <div>
+            <SectionHeading
+              eyebrow="Notre application"
+              title="SOLIDA, la confiance à portée de main"
+            />
+            <p className="mt-5 text-base leading-relaxed text-foreground/80 sm:text-lg">
+              Un reçu numéroté pour chaque versement, un espace personnel pour
+              chaque membre, des demandes suivies jusqu&rsquo;à la réponse.
+              Avec SOLIDA, chacune sait où elle en est.
+            </p>
+            <Link
+              href="/solida"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary-700 px-6 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-primary-800"
+            >
+              Découvrir SOLIDA
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </Container>
       </section>

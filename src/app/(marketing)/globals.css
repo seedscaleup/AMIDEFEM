@@ -83,6 +83,14 @@
   --font-sans: var(--font-sans);
 }
 
+/* Grand écran et vidéoprojecteur en Full HD : tout le site s'agrandit d'un
+   quart, pour rester lisible depuis le fond d'une salle. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 125%;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
