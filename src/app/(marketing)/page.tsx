@@ -10,6 +10,7 @@ import {
   ArrowRight,
   CalendarDays,
   Quote,
+  Download,
 } from "lucide-react";
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
@@ -18,6 +19,7 @@ import ActivityIllustration from "@/components/ActivityIllustration";
 import PublicationsPhares from "@/components/PublicationsPhares";
 import TabletteSolida from "@/components/TabletteSolida";
 import { SOCIAL_LINKS } from "@/lib/social";
+import { SOLIDA_APK_URL } from "@/lib/solida";
 
 const PILLARS = [
   {
@@ -273,13 +275,23 @@ export default function Home() {
               chaque membre, des demandes suivies jusqu&rsquo;à la réponse.
               Avec SOLIDA, chacune sait où elle en est.
             </p>
-            <Link
-              href="/solida"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary-700 px-6 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-primary-800"
-            >
-              Découvrir SOLIDA
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/solida"
+                className="inline-flex items-center gap-2 rounded-full bg-primary-700 px-6 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-primary-800"
+              >
+                Découvrir SOLIDA
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={SOLIDA_APK_URL}
+                download
+                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-secondary-900 ring-1 ring-secondary-300 transition-colors hover:bg-secondary-50"
+              >
+                <Download className="h-4 w-4" />
+                Télécharger l&rsquo;application
+              </a>
+            </div>
           </div>
         </Container>
       </section>
