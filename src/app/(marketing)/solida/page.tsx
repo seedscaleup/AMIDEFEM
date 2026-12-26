@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Download,
   ExternalLink,
   Eye,
   HeartHandshake,
@@ -12,7 +14,7 @@ import {
 import Container from "@/components/Container";
 import SectionHeading from "@/components/SectionHeading";
 import TabletteSolida from "@/components/TabletteSolida";
-import { SOLIDA_URL } from "@/lib/solida";
+import { SOLIDA_APK_URL, SOLIDA_URL } from "@/lib/solida";
 
 export const metadata: Metadata = {
   title: "SOLIDA, notre application",
@@ -48,14 +50,14 @@ const FOR_MEMBERS = [
 
 const STEPS = [
   {
-    title: "Demandez votre accès",
+    title: "Installez l'application",
     description:
-      "Une agente de l'AMIDEFEM ouvre votre espace et vous remet un code provisoire.",
+      "Sur un téléphone ou une tablette Android, touchez « Télécharger l'application », puis ouvrez le fichier pour l'installer.",
   },
   {
     title: "Connectez-vous",
     description:
-      "Ouvrez SOLIDA, choisissez « Espace membre », puis entrez votre matricule et votre code.",
+      "Ouvrez SOLIDA, choisissez « Espace membre », puis entrez votre matricule et le code provisoire remis par votre agente.",
   },
   {
     title: "Choisissez votre propre code",
@@ -92,15 +94,18 @@ export default function SolidaPage() {
                 Ouvrir SOLIDA
                 <ExternalLink className="h-4 w-4" />
               </a>
-              <Link
-                href="/contact?sujet=SOLIDA"
+              <a
+                href={SOLIDA_APK_URL}
+                download
                 className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-semibold text-secondary-900 ring-1 ring-secondary-300 transition-colors hover:bg-secondary-50"
               >
-                Demander mon accès
-              </Link>
+                <Download className="h-4 w-4" />
+                Télécharger l&rsquo;application
+              </a>
             </div>
             <p className="mt-4 text-sm text-foreground/75">
-              Réservée aux membres et à l&rsquo;équipe de l&rsquo;AMIDEFEM.
+              Application Android (version 7 ou plus). Réservée aux membres et à
+              l&rsquo;équipe de l&rsquo;AMIDEFEM.
             </p>
           </div>
           <TabletteSolida priority />
@@ -148,6 +153,33 @@ export default function SolidaPage() {
               </li>
             ))}
           </ol>
+          <div className="mt-12 flex flex-col items-center gap-6 rounded-3xl bg-cream-50 p-6 text-secondary-900 sm:flex-row sm:p-8">
+            <Image
+              src="/solida-qr-apk.png"
+              alt="Code QR pour télécharger l'application SOLIDA"
+              width={180}
+              height={180}
+              className="h-40 w-40 shrink-0 rounded-xl"
+            />
+            <div>
+              <p className="font-[family-name:var(--font-heading)] text-xl font-semibold">
+                Installer SOLIDA sur votre téléphone
+              </p>
+              <p className="mt-2 text-base leading-relaxed text-foreground/80">
+                Scannez ce code avec l&rsquo;appareil photo de votre téléphone
+                Android, ou touchez le bouton ci-dessous. Si le téléphone le
+                demande, autorisez l&rsquo;installation depuis cette source.
+              </p>
+              <a
+                href={SOLIDA_APK_URL}
+                download
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary-700 px-6 py-3 text-base font-semibold text-cream-50 transition-colors hover:bg-primary-800"
+              >
+                <Download className="h-4 w-4" />
+                Télécharger l&rsquo;application
+              </a>
+            </div>
+          </div>
         </Container>
       </section>
 
